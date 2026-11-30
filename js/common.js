@@ -32,7 +32,7 @@ const yrs = (y) => {
   return part(Y, "বছর", "year", "years") + (M ? " " + part(M, "মাস", "month", "months") : "");
 };
 const LOGO_EXT = { taylors: "svg" };
-const logoSrc = (id) => (String(id).startsWith("c-") ? "images/bfs-logo.png" : `images/logos/${id}.${LOGO_EXT[id] || "png"}`);   // CRM-এ যোগ করা university-র লোগো না থাকলে BFS লোগো
+const logoSrc = (id) => (String(id).startsWith("c-") ? "images/bfs-logo.png" : `images/logos/${id}.${LOGO_EXT[id] || "webp"}`);   // v1.2: লোগো ছোট WebP (নতুন লোগো দিলে .webp নামে images/logos-এ রাখুন; PNG হলে LOGO_EXT-এ লিখুন)   // CRM-এ যোগ করা university-র লোগো না থাকলে BFS লোগো
 function applyLang() {
   document.documentElement.lang = LANG;
   $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
@@ -388,7 +388,7 @@ function buildChrome() {
 const mapUrl = () => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.mapQuery)}`;
 function mapCard() {
   return `<div class="map-card2">
-    <a class="map-frame" href="${mapUrl()}" target="_blank" rel="noopener" aria-label="Google Maps"><iframe src="https://www.google.com/maps?q=${encodeURIComponent(CONFIG.mapQuery)}&z=16&output=embed" loading="lazy" tabindex="-1" aria-hidden="true" title="map"></iframe><span class="map-pin">${icon("map")}</span></a>
+    <a class="map-frame map-lite" href="${mapUrl()}" target="_blank" rel="noopener" aria-label="Google Maps"><span class="map-lite-pin">${icon("map")}</span><span class="map-lite-tx">Zam Zam Tower · Uttara</span><span class="map-pin">${icon("arrow")}</span></a>
     <p class="map-addr">${icon("map")}<span class="addr"></span></p>
     <a class="map-go" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(CONFIG.mapQuery)}" target="_blank" rel="noopener">${icon("arrow")}<span data-i18n="map.open"></span></a></div>`;
 }
