@@ -24,7 +24,7 @@ const SITE = {
   /* ---------- ২) সোশ্যাল মিডিয়া (ফুটারে আইকন) ---------- */
   /* link খালি ("") থাকলে বা show: false হলে ওই আইকন দেখাবে না */
   social: [
-    { name: "Facebook",  icon: "facebook",  link: "https://www.facebook.com/",  show: true },   // ডেমো — আপনার পেজের লিংক দিন
+    { name: "Facebook",  icon: "facebook",  link: "https://www.facebook.com/BrightFuturebySam12/",  show: true },   // ডেমো — আপনার পেজের লিংক দিন
     { name: "Instagram", icon: "instagram", link: "https://www.instagram.com/", show: true },   // ডেমো
     { name: "YouTube",   icon: "youtube",   link: "https://www.youtube.com/",   show: true },   // ডেমো
     { name: "TikTok",    icon: "tiktok",    link: "https://www.tiktok.com/",    show: true },   // ডেমো
