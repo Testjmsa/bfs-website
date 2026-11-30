@@ -1126,3 +1126,10 @@ a.ref:hover{opacity:.8}
 #svcHome .fl{padding-top:26px}
 /* বক্সের কোণার বড় outline নম্বর (০১, ০২…) — কোথাও দেখাবে না */
 .fl::before{display:none!important}
+
+/* v1.2: ফুটারের হালকা ম্যাপ — Google Map প্রতি পাতায় লোড হয় না, চাপলে খোলে */
+.map-lite{background:#efe7dc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='150'%3E%3Cg fill='none' stroke='%23fff' stroke-width='9'%3E%3Cpath d='M-10 40 L250 70'/%3E%3Cpath d='M60 -10 L90 160'/%3E%3Cpath d='M-10 120 L250 105'/%3E%3Cpath d='M175 -10 L160 160'/%3E%3C/g%3E%3Cg fill='none' stroke='%23f6d58e' stroke-width='5'%3E%3Cpath d='M-10 92 L250 82'/%3E%3C/g%3E%3Cg fill='%23d9ead3'%3E%3Crect x='100' y='12' width='45' height='32' rx='6'/%3E%3Crect x='190' y='115' width='40' height='30' rx='6'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat!important;display:flex!important;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#7a1428!important;text-decoration:none}
+.map-lite-pin{width:42px;height:42px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#c0392b;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.map-lite-pin .ic{transform:rotate(45deg);color:#fff;width:20px;height:20px}
+.map-lite-tx{background:rgba(255,255,255,.92);color:#3d0a15;font-weight:700;font-size:.82rem;padding:3px 10px;border-radius:999px}
+.map-lite:hover .map-lite-pin{transform:rotate(-45deg) translateY(-3px)}
