@@ -46,7 +46,7 @@ const STR = {
   "home.lead": ["সহজ Admission, ২০–৩০ দিনে ভিসা, IELTS ও Bank Statement-এর ঝামেলা ছাড়াই — ৪০+ টপ ইউনিভার্সিটি থেকে তোমার জন্য সেরাটা বেছে নিই আমরা।", "Easy admission, a visa in 20–30 days and no IELTS or bank statement hassle — we help you pick the best of 40+ top universities."],
   "home.cta1": ["ফ্রি Eligibility চেক", "Free eligibility check"], "home.cta2": ["অফিসে ফ্রি কাউন্সেলিং", "Free office counselling"],
   "home.s1v": ["২০–৩০", "20–30"], "home.s1l": ["দিনে স্টুডেন্ট ভিসা", "days for a student visa"],
-  "home.s2v": ["৪০+", "40+"], "home.s2l": ["পার্টনার ইউনিভার্সিটি", "partner universities"],
+  "home.s2v": ["৪০+", "40+ "], "home.s2l": ["পার্টনার ইউনিভার্সিটি", "partner universities"],
   "home.s3v": ["৪০০+", "400+"], "home.s3l": ["প্রোগ্রাম ও ফি এক জায়গায়", "programmes with fees"],
   "home.s4v": ["১০০%", "100%"], "home.s4l": ["ফ্রি কাউন্সেলিং", "free counselling"],
   "home.whyK": ["কেন মালয়েশিয়া", "Why Malaysia"], "home.whyT": ["মালয়েশিয়া কেন সেরা পছন্দ?", "Why Malaysia is a smart choice"],
