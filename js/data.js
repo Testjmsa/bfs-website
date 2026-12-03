@@ -503,7 +503,7 @@ const ABOUT = {
   ],
   why: [
     { bn: "সম্পূর্ণ ফ্রি কাউন্সেলিং আর Eligibility চেক", en: "Completely free counselling and eligibility check" },
-    { bn: "২৪+ পার্টনার ইউনিভার্সিটি থেকে বাছাইয়ের সুযোগ", en: "Choice of 24+ partner universities" },
+    { bn: "৪০+ পার্টনার ইউনিভার্সিটি থেকে বাছাইয়ের সুযোগ", en: "Choice of 40+ partner universities" },
     { bn: "IELTS ও Bank Statement-এর ঝামেলা ছাড়া অনেক কোর্সে ভর্তি", en: "Many courses without IELTS or bank-statement hassle" },
     { bn: "আবেদন থেকে ভিসা পর্যন্ত সব কাজ এক জায়গায়, অনলাইনে নিজের ফাইলের অবস্থা দেখার সুবিধা", en: "Everything from application to visa in one place — track your file online" },
     { bn: "এয়ারপোর্ট পিকআপ আর থাকার জায়গা খুঁজে দেওয়ায় সাহায্য", en: "Help with airport pickup and finding accommodation" },
