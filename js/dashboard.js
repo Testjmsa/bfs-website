@@ -135,6 +135,14 @@ function render() {
     el.title = e && e.status ? "EMGS — " + e.status : "EMGS";
     el.innerHTML = `<div><b>${p == null ? "—" : num(p) + "%"}</b><small>${p != null ? "EMGS" : e && !e.show ? (isBn() ? "EMGS চলছে" : "EMGS in progress") : (isBn() ? "EMGS শুরু হয়নি" : "EMGS not started")}</small></div>`;
   });
+  /* v1.3: নাম/ফোন CRM থেকে টাটকা আনা — CRM-এ বদলালে এখানেও বদলায় (আগে login-এর সময়ের পুরনো কপি দেখাত) */
+  if (window.BFSCRM && u.crm && u.id && u.pin) BFSCRM.login(u.id, u.pin).then((r) => {
+    if (!r || getUser()?.id !== u.id) return;
+    const ph = r.phone ? normPhone(r.phone) : u.phone, nm = r.name || u.name;
+    if (ph === u.phone && nm === u.name) return;
+    const all = store.get(USERS, {}); if (ph !== u.phone) delete all[u.phone]; store.set(USERS, all);
+    saveUser({ ...u, name: nm, phone: ph }); render();
+  }).catch(() => {});
   setupPortal(u);
   $("#logout").onclick = () => { setupPortal(null); store.del(CUR); if (window.BFSCRM) BFSCRM.forget(); LG = "in"; render(); };   // লগআউটের পর Sign in / Sign up দুটোই দেখায়
   $$("[data-doc]").forEach((c) => c.addEventListener("change", () => { const d = { ...(getUser().docs || {}) }; d[c.dataset.doc] = c.checked; updateUser({ docs: d }); render(); }));
