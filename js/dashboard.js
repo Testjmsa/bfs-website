@@ -111,10 +111,10 @@ function render() {
   const saved = ALLPROGS.filter((p) => (u.saved || []).includes(p.id));
   $("#dash").innerHTML = `
     <section class="d-hero card">
-      <div class="d-ring" style="--v:${pct}"><div><b>${num(pct)}%</b><small>${t("d.ready")}</small></div></div>
+      <div class="d-ring" id="dRing" style="--v:0" title="EMGS"><div><b>—</b><small>EMGS</small></div></div>
       <div><span class="kicker">${t("d.hi")}</span><h1>${esc(u.name || "")}</h1>
         <p class="uid">${t("d.uid")}: <b>${esc(u.id || "")}</b></p><p class="muted" style="margin:.2em 0">${icon("phone")} ${esc(u.phone)}${lvl ? ` · ${icon("cap")} ${esc(EDU_LABEL[lvl])}` : u.eduLevel === "parent" ? ` · ${t("gate.parent")}` : ""}</p>
-        <p style="margin:0">${pct < 100 ? t("d.go") : t("d.done")}</p></div>
+        <p style="margin:0">${isBn() ? "নিচে আপনার ফাইলের অবস্থা দেখুন — বাকি সব উপরের মেনুতে।" : "See your file status below — everything else is in the menu above."}</p></div>
       <button class="btn btn-line sm d-out" id="logout">${t("d.logout")}</button>
     </section>
     ${u.id ? `<p class="d-idline">${icon("user")} ID: <b>${esc(u.id)}</b>${u.pin ? ` · PIN: <b>${esc(u.pin)}</b> <span class="muted">— ${isBn() ? "লিখে রাখুন, অন্য ফোন থেকে ঢুকতে লাগবে" : "note it down for other devices"}</span>` : ""}</p>` : ""}
@@ -125,35 +125,15 @@ function render() {
         <div class="d-next-act"><a class="btn btn-gold btn-lg" href="visit.html">${icon("calendar")} ${t("d.bookNow")}</a></div>`}
     </section>
 `;
-  $("#dash2").innerHTML = `
-    <div class="d-grid">
-      <section class="card d-box"><h3>${t("d.todo")}</h3>
-        <ul class="tasks">${tasks.map(([k, done, href]) => `<li class="${done ? "done" : ""}"><span>${done ? icon("check") : ""}</span>${href && !done ? `<a href="${href}">${t(k)} →</a>` : t(k)}</li>`).join("")}</ul></section>
-      <section class="card d-box"><h3>${t("d.eligT")}</h3>
-        ${u.elig ? `<div class="d-elig"><div class="gauge sm" style="--v:${u.elig.score}"><div><b>${num(u.elig.score)}%</b></div></div>
-          <div><p>${t("d.eligL")}</p><div class="pill-list">${u.elig.levels.map((l) => `<span>${L(LEVEL_NAME[l]) || l}</span>`).join("")}</div>
-          <p class="mini muted">${esc(L(FIELDS[u.elig.inp.field]) || t("e.any"))}</p></div></div>
-          <a href="eligibility.html" class="btn btn-line sm">↺ ${t("e.again")}</a>`
-        : `<p class="muted">${t("d.eligNo")}</p><a href="eligibility.html" class="btn btn-primary sm">${icon("target")} ${t("d.check")}</a>`}
-        ${u.quiz ? `<p style="margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--line)">${icon("puzzle")} ${t("d.quizR")}: <b>${esc(L(FIELDS[u.quiz.best]))}</b></p>` : ""}</section>
-      <section class="card d-box d-docs-need"><h3>${t("d.docsT")} <small>${num(docDone)}/${num(DOCS.length)}</small></h3><p class="mini muted" style="margin:-4px 0 10px">${t("d.docsS")}</p>
-        <div class="dlevel"><b>${t("d.level")}:</b><div class="chips" id="lvChips" style="margin:0">${Object.entries(EDU_LABEL).map(([k, v]) => `<button type="button" data-v="${k}" class="${lvl === k ? "on" : ""}">${v}</button>`).join("")}</div></div>
-        ${DOCS.length ? `<div class="bar"><span style="width:${(docDone / DOCS.length) * 100}%"></span></div>
-        <div class="docs">${DOCS.map((d) => `<label><input type="checkbox" data-doc="${d.id}" ${docs[d.id] ? "checked" : ""}> <span>${esc(L(d.t))}<span class="${d.req ? "req" : "opt"}">${t(d.req ? "d.req" : "d.opt")}</span></span></label>`).join("")}</div>
-        ${lvl === "ssc" ? `<p class="mini muted">${t("d.docsN")}</p>` : ""}` : `<p class="muted">${t("d.levelPick")}</p>`}</section>
-      <section class="card d-box"><h3>${t("d.savedT")} <small>${num(saved.length)}</small></h3>
-        ${saved.length ? `<ul class="saved">${saved.map((p) => `<li><div data-prog="${p.id}" role="button" tabindex="0" style="cursor:pointer"><b>${esc(p.name)}</b><span>${esc(UNI[p.uni].name)}</span></div><button data-rm="${p.id}" aria-label="remove">${icon("x")}</button></li>`).join("")}</ul>
-          <a class="btn btn-gold sm" target="_blank" rel="noopener" href="${waLink(saved.map((p) => "• " + p.name + " — " + UNI[p.uni].name).join("\n") + `\n\n— ${u.name} (${u.phone})`)}">${icon("chat")} ${t("d.savedAsk")}</a>`
-        : `<p class="muted">${t("d.savedNo")}</p><a href="universities.html" class="btn btn-primary sm">${t("d.browse")}</a>`}</section>
-    </div>
-    <section class="card d-box"><h3>${t("d.journey")}</h3>
-      <div class="journey">${JOURNEY.map((j, i) => `<div class="j ${i < stage ? "done" : i === stage ? "now" : ""}"><span>${i < stage ? icon("check") : num(i + 1)}</span><b>${esc(L(j.t))}</b><p>${esc(L(j.d))}</p></div>`).join("")}</div>
-      <p class="mini muted" style="margin-top:14px">${t("d.local")}</p></section>`;
+  $("#dash2").innerHTML = "";   /* v1.3: নিচের To-do, Eligibility, Documents, Saved, Journey সরানো — এগুলো উপরের মেনুতে আছে */
   /* EMGS % (ফি জমা হলে) — CRM না পেলে কিছু দেখায় না, পেজ ঠিকই চলে */
+  /* v1.3: উপরের গোল ঘরে EMGS % (CRM-এ প্রতিদিন সকালে EMGS থেকে আসে) */
   if (window.BFSCRM && BFSCRM.emgs && u.id && u.pin) BFSCRM.emgs(u.id, u.pin).then((e) => {
-    const el = $("#dEmgs"); if (!el || !e) return;
-    el.innerHTML = !e.show ? (isBn() ? "EMGS: প্রসেসিং চলছে" : "EMGS: in progress") : e.percent != null ? `EMGS <b>${num(e.percent)}%</b><i><em style="width:${Math.max(0, Math.min(100, e.percent))}%"></em></i>${e.status ? `<small>${esc(e.status)}</small>` : ""}` : (isBn() ? "EMGS: এখনো শুরু হয়নি" : "EMGS: not started yet");
-    el.hidden = false;
+    const el = $("#dRing"); if (!el) return;
+    const p = e && e.show && e.percent != null ? Math.max(0, Math.min(100, +e.percent)) : null;
+    el.style.setProperty("--v", p == null ? 0 : p);
+    el.title = e && e.status ? "EMGS — " + e.status : "EMGS";
+    el.innerHTML = `<div><b>${p == null ? "—" : num(p) + "%"}</b><small>${p != null ? "EMGS" : e && !e.show ? (isBn() ? "EMGS চলছে" : "EMGS in progress") : (isBn() ? "EMGS শুরু হয়নি" : "EMGS not started")}</small></div>`;
   });
   setupPortal(u);
   $("#logout").onclick = () => { setupPortal(null); store.del(CUR); if (window.BFSCRM) BFSCRM.forget(); LG = "in"; render(); };   // লগআউটের পর Sign in / Sign up দুটোই দেখায়
